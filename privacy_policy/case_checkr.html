@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <title>Case Checkr — Privacy Policy</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Case Checkr handles USCIS receipt numbers, status alerts, purchases, iCloud sync and encrypted backups, and how to manage or delete your data.">
+  <link rel="canonical" href="https://zluan.io/privacy_policy/case_checkr.html">
   <style>
     :root {
       --bg: #ffffff;
       --fg: #1f2937;
       --muted: #6b7280;
       --card: #f7f7f7;
-      --link: #0ea5e9;
+      --link: #0369a1;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -27,6 +29,11 @@
     .muted { color: var(--muted); font-size: 0.95rem; }
     h2 { margin-top: 28px; font-size: 1.25rem; }
     section { background: var(--card); border-radius: 14px; padding: 18px 18px; margin-top: 14px; }
+    section > :first-child { margin-top: 0; }
+    section > :last-child { margin-bottom: 0; }
+    li + li { margin-top: 10px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     ul { padding-left: 20px; margin: 8px 0; }
     a { color: var(--link); text-decoration: underline; }
     .small { font-size: 0.9rem; color: var(--muted); }
@@ -35,99 +42,67 @@
 <body>
   <main class="container">
     <header>
-      <h1>Privacy Policy</h1>
-      <div class="muted">Effective date: <time datetime="2025-01-01">January 1, 2025</time></div>
-      <div class="small">Case Checkr (“we”, “us”, “our”). Responsible party: Zhaonian Luan. This policy explains how we handle your information when you use the Case Checkr mobile app.</div>
+      <h1>Case Checkr Privacy Policy</h1>
+      <div class="muted">Updated <time datetime="2026-12-26">December 26, 2026</time></div>
+      <p>Case Checkr helps you check U.S. immigration case status without creating a personal account. Zhaonian Luan operates the app independently of USCIS and the U.S. government. We do not sell your personal information.</p>
+      <nav aria-label="Privacy topics">
+        <a href="#checks">Status checks</a>
+        <a href="#sync">Sync and backup</a>
+        <a href="#delete">Deleting data</a>
+        <a href="#slots">Case slots</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
 
-    <section>
-      <h2>What Case Checkr does</h2>
-      <p>Case Checkr helps you track the status of your U.S. immigration case by fetching public status information from the USCIS Case Status service on your behalf. We are not affiliated with USCIS or the U.S. government.</p>
+    <section id="checks">
+      <h2>What happens when you check a case</h2>
+      <p>Case Checkr sends the receipt number, language preference and a random installation ID to our service on Google Firebase. We send the receipt number to <a href="https://www.uscis.gov/tools/checking-your-case-status-online">USCIS</a> to retrieve the status and available history. Automatic refreshes and Siri checks use the same service.</p>
+      <p><strong>A successful lookup can start tracking a case before you save it</strong>, even if you close a purchase screen. Firebase stores the receipt number, current status, language and check dates under the installation ID so we can check for changes in the background. This happens even if notifications and case sync are off.</p>
+      <p>On your device, the app stores saved cases, status history, names you enter, display order, unread indicators and widget selections. The app shares a local copy of case information with its widget.</p>
     </section>
 
     <section>
-      <h2>Information we collect</h2>
+      <h2>Notifications, widgets and Siri</h2>
+      <p>Firebase Cloud Messaging and Apple use registration tokens to deliver alerts. Notifications can display the full receipt number and status. Widgets can show a case name or number and its status. You can hide notification previews, disable alerts in device settings or remove a widget. The Siri shortcut requires device authentication and reports whether anything changed without reading case details aloud.</p>
+    </section>
+
+    <section id="sync">
+      <h2>Sync and backup</h2>
+      <p>In versions with <strong>Recover my cases</strong>, open that option in the app’s More menu to manage copies of your saved cases and preferences. Sync merges changes across connected devices, including deletions. Restored cases can trigger fresh status checks.</p>
       <ul>
-        <li><strong>Case numbers you add</strong> (e.g., receipt numbers) — stored on your device and used to query case status.</li>
-        <li><strong>Status data returned by USCIS</strong> — shown in the app; we do not sell it.</li>
-        <li><strong>App diagnostics</strong> (crash and basic usage analytics) — if enabled, limited technical data may be collected to improve reliability.</li>
+        <li><strong>iCloud sync</strong> is on by default when iCloud Drive is available. Case Checkr saves a private app file in your iCloud account. <a href="https://support.apple.com/en-us/102651">Apple’s iCloud protections</a> depend on your settings. Turning sync off on one device leaves existing copies in place.</li>
+        <li><strong>Encrypted backup</strong> is an optional alternative. Connecting it turns off iCloud sync on that device. The app encrypts the file before uploading it to Firebase. It sends a separate access credential derived from your recovery code. The backup record contains encrypted data and a version number under a hashed identifier, separate from status checks and purchases.</li>
       </ul>
+      <p><strong>Keep your recovery code private.</strong> The device stores it in Keychain while connected. Anyone with the code can read, change or delete the backup. We cannot replace a lost code or decrypt the backup for you. Save it somewhere secure outside the app.</p>
     </section>
 
-    <section>
-      <h2>How we use information</h2>
+    <section id="delete">
+      <h2>Deleting data</h2>
       <ul>
-        <li>Fetch and display your latest case status and history.</li>
-        <li>Provide core features (refresh, timelines, notifications if enabled in future versions).</li>
-        <li>Maintain and improve app performance and stability.</li>
+        <li><strong>Delete a case</strong> to remove it from your local list. The app asks our service to stop tracking it for that installation. This request can fail if you’re offline. The local sync record and synced copies retain the receipt number and a deletion marker so an older device won’t automatically bring the case back.</li>
+        <li><strong>Disconnect</strong> stops encrypted sync on this device and removes its saved code. The backup remains. Choose <strong>Delete backup</strong> while connected to remove the encrypted file from Firebase. A hashed backup identifier and version remain to block stale uploads. Local cases and existing iCloud copies remain.</li>
+        <li><strong>Uninstalling</strong> leaves remote records and may leave Keychain items. Manage iCloud copies in Apple’s iCloud storage settings.</li>
       </ul>
+      <p>Our weekly cleanup removes tracking records for installations whose last successful app lookup was more than 60 days ago. A lookup for any case restarts that period for the installation. The cleanup excludes sync files, encrypted backups, referral and purchase records, analytics and service logs.</p>
+    </section>
+
+    <section id="slots">
+      <h2>Purchases, case slots and referrals</h2>
+      <p>Apple processes payments. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> receives purchase history and the same random installation ID used for status checks to manage purchases and measure sales. It may infer your country from your IP address. We do not receive your payment card details.</p>
+      <p>Versions with slot recovery send Apple-signed app and case-slot transactions to Firebase for verification, including past purchases. We retain a hashed Support ID derived from Apple’s app transaction identifier, transaction IDs, dates, quantities, refund status and slot adjustments to restore access and prevent duplicate grants. Restoring purchases does not restore your case list.</p>
+      <p>Firebase creates an anonymous account for the installation, even if you never share an invite. We keep eligibility, invite codes, referral links between installations and rewards to prevent duplicate claims. We may link earned rewards to the Support ID so they can follow you to another device.</p>
     </section>
 
     <section>
-      <h2>Data storage and retention</h2>
-      <ul>
-        <li><strong>On-device:</strong> Your saved case numbers and cached status data stay on your device unless you remove the app or delete a case.</li>
-        <li><strong>Our servers:</strong> If the app uses a relay or proxy service, requests may transiently pass through our infrastructure for delivery, but we do not persist case numbers longer than needed to complete the request.</li>
-        <li><strong>Analytics:</strong> Diagnostic data (if enabled) may be retained by the analytics provider per their standard retention windows.</li>
-      </ul>
+      <h2>Analytics and service providers</h2>
+      <p>We use Google Analytics for Firebase to understand app use. Events include the immigration category selected during setup, notification permission, the first three letters of an added receipt number, refresh counts, deletions, referral claims and purchased product IDs.</p>
+      <p>Our providers process technical information such as device and app identifiers, IP addresses and error reports. Service logs may include request URLs containing receipt numbers and installation IDs. Providers have separate retention practices and may process data outside your country. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
     </section>
 
-    <section>
-      <h2>Sharing and disclosure</h2>
-      <ul>
-        <li>We <strong>do not sell</strong> your personal information.</li>
-        <li>Service providers may process limited technical data (e.g., analytics, error reporting) to help us operate the app.</li>
-        <li>We may disclose information if required by law or to protect rights, safety, or security.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Your choices</h2>
-      <ul>
-        <li><strong>Delete cases:</strong> Remove saved case numbers in the app at any time.</li>
-        <li><strong>Reset data:</strong> Uninstalling the app deletes on-device data.</li>
-        <li><strong>Analytics controls:</strong> Where supported, you can disable analytics in system settings or future in‑app settings.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Children’s privacy</h2>
-      <p>CaseCheckr is not directed to children under 13 (or the minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
-    </section>
-
-    <section>
-      <h2>International users</h2>
-      <p>Your data may be processed in countries other than your own. We use reasonable safeguards to protect information consistent with this policy.</p>
-    </section>
-
-    <section>
-      <h2>Third‑party services</h2>
-      <ul>
-        <li><strong>USCIS Case Status:</strong> Queries are made to retrieve your case information.</li>
-        <li><strong>Analytics/diagnostics:</strong> The app may integrate Google/Firebase Analytics or Crash reporting for performance and stability.</li>
-        <li>Use of these services is subject to their own policies and terms.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Security</h2>
-      <p>We apply reasonable technical and organizational measures to protect information. No method of transmission or storage is 100% secure.</p>
-    </section>
-
-    <section>
-      <h2>Your rights</h2>
-      <p>Depending on your location, you may have rights to access, correct, delete, or restrict processing of your information. Contact us to exercise your rights.</p>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:feedback@casecheckr.app">feedback@casecheckr.app</a></p>
-      <p>Feedback form: <a href="https://docs.google.com/forms/d/1LyAZ75Loi_USF9B4E8oiGeBobqlWhibAi4eR0PAENfE/edit" target="_blank" rel="noopener">Submit feedback</a></p>
-    </section>
-
-    <section>
-      <h2>Changes to this policy</h2>
-      <p>We may update this policy. We will revise the “Effective date” above and, where required, provide additional notice in the app.</p>
+    <section id="contact">
+      <h2>Questions and privacy requests</h2>
+      <p>Email <a href="mailto:jerry@zluan.io">jerry@zluan.io</a> for support or to request access, correction or deletion. For slot issues, include your Support ID if available. <strong>Never send your recovery code.</strong> Avoid including immigration documents or full receipt numbers in email or the in-app Google feedback form. We use the information you submit to respond and may need help identifying the relevant records.</p>
+      <p>Case Checkr is not directed to children under 13. We may disclose information when required by law. We’ll update the date above when this policy changes.</p>
     </section>
 
     <p class="small">© <span id="y"></span> Zhaonian Luan</p>
